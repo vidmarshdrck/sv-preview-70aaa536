@@ -212,6 +212,18 @@ a { color: inherit; }
   object-fit: contain;
   object-position: bottom;
 }
+/* Keep the portrait below the name so no letters are hidden behind it. */
+@media (min-width: 901px) {
+  .hero-portrait img {
+    width: auto;
+    max-width: 100%;
+    max-height: calc(max(100vh, 620px) - .82 * clamp(64px, 11vw, 156px) - 180px);
+    max-height: calc(max(100dvh, 620px) - .82 * clamp(64px, 11vw, 156px) - 180px);
+    margin: 0 auto;
+  }
+  /* The copy stays centred in the hero, but never higher than just below the name. */
+  .hero-copy { margin-top: calc(68px + .82 * clamp(64px, 11vw, 156px) + 48px); }
+}
 
 .hero-copy {
   grid-column: 2;
@@ -302,7 +314,7 @@ a { color: inherit; }
   padding-top: 0;
 }
 .about-split {
-  grid-template-columns: 1fr 1.618fr;
+  grid-template-columns: 1fr 1fr;
   align-items: center;
   padding-bottom: 0;
 }
@@ -318,6 +330,17 @@ a { color: inherit; }
 }
 .about-copy h2 { margin-bottom: var(--gap); }
 .about-copy p { color: var(--grey); }
+.about-copy > p:not([class]),
+.career > p:not([class]) {
+  font-size: 16px;
+  line-height: 1.75;
+}
+@media (min-width: 901px) {
+  .about-copy > p:not([class]),
+  .career > p:not([class]) { text-align: justify; text-justify: inter-word; }
+}
+.signature:empty { display: none; }
+.about-copy > p:not([class]) + p:not([class]) { margin-top: 1em; }
 
 .signature {
   width: 280px;
@@ -340,7 +363,7 @@ a { color: inherit; }
 
 .about-figure {
   margin: 0;
-  justify-self: end;
+  justify-self: center;
   align-self: end;
   width: min(100%, 531px);
   background: none;
@@ -354,6 +377,12 @@ a { color: inherit; }
   object-position: bottom;
 }
 @media (min-width: 901px) {
+  .about-split { align-items: start; }
+  .about-figure {
+    align-self: start;
+    position: sticky;
+    top: 24px;
+  }
   .about-figure img {
     max-height: min(61.8vh, 560px, calc(42vw * 1487 / 1150));
   }
@@ -398,11 +427,11 @@ a { color: inherit; }
   flex: none;
 }
 
-/* ---------- Career. Text on the wide column, or a 1.618fr/1fr split when a distinct portrait exists. ---------- */
+/* ---------- Career. Text on the wide column, or an even 1fr/1fr split when a distinct portrait exists. ---------- */
 .career-band { background: var(--paper); position: relative; border-bottom: 1px solid var(--line); }
 .career-grid {
   display: grid;
-  grid-template-columns: 1.618fr 1fr;
+  grid-template-columns: 1fr 1fr;
   max-width: var(--max);
   margin: 0 auto;
   padding: var(--section) var(--pad);
@@ -440,9 +469,9 @@ a { color: inherit; }
   position: relative;
   z-index: 2;
   grid-column: 2;
-  width: min(100%, 62ch);
-  justify-self: end;
-  align-self: start;
+  width: min(100%, 56ch);
+  justify-self: center;
+  align-self: center;
   padding-bottom: var(--section);
 }
 .pull-quote {
@@ -798,7 +827,7 @@ a { color: inherit; }
 .page-head :focus-visible { outline-color: #fff; }
 
 .page {
-  max-width: var(--max);
+  max-width: calc(760px + 2 * var(--pad));
   margin: 0 auto;
   padding: var(--section) var(--pad) 72px;
 }
@@ -836,6 +865,13 @@ a { color: inherit; }
   text-transform: uppercase;
 }
 .page p + p { margin-top: 1em; }
+.page.page-wide { max-width: var(--max); }
+.page.page-wide p { max-width: 62ch; }
+.page p, .page .plain { max-width: none; }
+.page p:not([class]) { line-height: 1.75; }
+@media (min-width: 901px) {
+  .page p:not([class]) { text-align: justify; text-justify: inter-word; }
+}
 .page .note { color: var(--ink); font-weight: 600; }
 .plain { margin: 0; padding-left: 1.15em; max-width: 68ch; color: var(--grey); }
 .plain li { margin: .4em 0; }

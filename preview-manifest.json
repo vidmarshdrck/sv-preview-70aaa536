@@ -1,1 +1,6 @@
-{"source_sha":"46423bbfe06992f789e62d95b2fad3f81deaadf5","pr2_head":"1cbcc749071d987149828eb4d26cbf73aa188b7e","base":"/sv-preview-70aaa536/","build_command":"python3 build.py --base /sv-preview-70aaa536/"}
+{
+  "repository": "vidmarshdrck/shadrick-site",
+  "source_branch": "home-three-portraits (from feature/aaron-011-red-layout 46423bb, uncommitted changes)",
+  "base": "/sv-preview-70aaa536/",
+  "build_command": "python3 build.py --base /sv-preview-70aaa536/"
+}
