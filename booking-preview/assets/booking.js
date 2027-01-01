@@ -286,6 +286,19 @@
     return Promise.all([takenCall, calendarCall]);
   }
 
+  // Ask the calendar helper to copy any saved request that is not on
+  // Shadrick's calendar yet. It only ever copies rows already in the table,
+  // and the page never waits on it.
+  function syncCalendar() {
+    if (!endpoint || !key || !window.fetch) return;
+    fetch(endpoint + "/functions/v1/site-booking-alert", {
+      method: "POST",
+      headers: headers(),
+      body: "{}",
+      keepalive: true
+    }).catch(function () {});
+  }
+
   function setSending(on) {
     sending = on;
     submit.disabled = on;
@@ -354,7 +367,7 @@
         source: source
       })
     }).then(function (res) {
-      if (res.ok) { setSending(false); showDone(result); return; }
+      if (res.ok) { setSending(false); showDone(result); syncCalendar(); return; }
       return res.text().then(function (body) {
         setSending(false);
         if (res.status === 409 || /23505/.test(body)) {
@@ -442,4 +455,5 @@
   if (firstOpen <= lastDay) view = { y: partsOf(firstOpen).y, m: partsOf(firstOpen).m };
   renderAll();
   loadTaken().then(renderAll);
+  syncCalendar();
 })();
