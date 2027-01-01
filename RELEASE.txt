@@ -1,0 +1,1 @@
+Built site for https://vidmar.tech/shadrickvidmar/ from shadrick-site booking-works afe0736. Publish these files as the web root of /shadrickvidmar/.
